@@ -1,0 +1,16 @@
+{
+  "findingId": "sonar-reader:gate-verdict:held-vs-refused",
+  "summary": "Merge gate verdict in src/gate.js says REFUSED / HELD even when refusals is empty and there are no patches. Change mergeGate verdict to three honest states: MERGE-READY (human merges) when a verified patch is ready, REFUSED when refusals exist, and HELD (no verified patch to merge) when neither. Keep mergeReady and refusals behaviour unchanged.",
+  "patch": null,
+  "file": "src/gate.js",
+  "command": "tirion -C <isolated-worktree-of:/home/hatch/workspace/bounty/night-shift> --build-provider-profile openrouter --build-base-model nvidia/nemotron-3.5-lightning:free --prompt \"Fix this Night Crew finding with the smallest safe change: Merge gate verdict in src/gate.js says REFUSED / HELD even when refusals is empty and there are no patches. Change mergeGate verdict to three honest states: MERGE-READY (human merges) when a verified patch is ready, REFUSED when refusals exist, and HELD (no verified patch to merge) when neither. Keep mergeReady and refusals behaviour unchanged.. Finding id sonar-reader:gate-verdict:held-vs-refused. Edit only src/gate.js. Never run git checkout, git reset, or revert any other change. If a test script exists in package.json, run it; if none exists, say so, that is not a failure. For a missing env var, add an empty NAME= line, never a placeholder value. Stop if SonarQube would fail. Then summarise the diff and stop.\"",
+  "cwd": "/home/hatch/workspace/bounty/night-shift",
+  "status": "tirion-no-diff-refused",
+  "createdAt": "2026-12-23T13:41:43.493Z",
+  "isolation": "git-worktree",
+  "exitCode": 1,
+  "durationMs": 255137,
+  "outputTail": "\ntirion: session sess_b2e19e40c00fecef\ntirion: provider retry 1, rate limited, retrying in 0s, Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 4m 10s, no tool calls, nvidia/nemotron-3.5-lightning:free, session sess_b2e19e40c00fecef\nerror: provider request failed: OpenRouter 429 Too Many Requests: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit (code=429); gave up after 12 reconnect attempts over 209s; try again\n  next: retry it in the session with `tirion --resume sess_b2e19e40c00fecef`\n",
+  "tirionSession": "sess_b2e19e40c00fecef",
+  "refusal": "Tirion produced no diff in the isolated worktree. Refusing to claim a fix."
+}

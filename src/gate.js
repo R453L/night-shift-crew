@@ -10,7 +10,10 @@ export function mergeGate({ sonarGate, patches = [], testsPassed = null }) {
   for (const p of patches)
     if (!p.verified) refusals.push(`Patch ${p.name} is not verified by re-scan. Refused.`);
   const ready = refusals.length === 0 ? patches.filter((p) => p.verified) : [];
-  return { mergeReady: ready.map((p) => p.name), refusals, verdict: ready.length ? "MERGE-READY (human merges)" : "REFUSED / HELD" };
+  const verdict = ready.length ? "MERGE-READY (human merges)"
+    : refusals.length ? "REFUSED"
+    : "HELD (no verified patch to merge)";
+  return { mergeReady: ready.map((p) => p.name), refusals, verdict };
 }
 
 export function quantifiedOutcome({ findings = [], patches = [], cycles = 0, receiptsPassed = 0, receiptsTotal = 0 }) {
@@ -22,6 +25,6 @@ export function quantifiedOutcome({ findings = [], patches = [], cycles = 0, rec
     patchesReady: patches.filter((p) => p.verified).length,
     patchesRefused: patches.filter((p) => !p.verified).length,
     humanDecisions: findings.filter((f) => f.decision).length,
-    line: `${findings.length} findings (${Object.entries(bySeverity).map(([k, v]) => `${v} ${k}`).join(", ") || "none"}), ${patches.filter((p) => p.verified).length} verified patches ready, ${findings.filter((f) => f.decision).length} human decisions, ${cycles} cycles, ${receiptsPassed}/${receiptsTotal} Omega receipts passed`,
+    line: `${findings.length} finding${findings.length === 1 ? "" : "s"} (${Object.entries(bySeverity).map(([k, v]) => `${v} ${k}`).join(", ") || "none"}), ${patches.filter((p) => p.verified).length} verified patches ready, ${findings.filter((f) => f.decision).length} human decisions, ${cycles} cycles, ${receiptsPassed}/${receiptsTotal} Omega receipts passed`,
   };
 }

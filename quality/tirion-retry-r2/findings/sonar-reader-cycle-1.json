@@ -1,0 +1,47 @@
+{
+  "agent": "sonar-reader",
+  "findings": [
+    {
+      "id": "sonar-reader:sonar-issue:aakim-o3hogpda6gbi58",
+      "agent": "sonar-reader",
+      "kind": "sonar-issue",
+      "severity": "high",
+      "title": "SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "evidence": {
+        "file": "src/docs-fixer.js",
+        "line": 27,
+        "detail": "rule javascript:S8786, status OPEN"
+      },
+      "action": "Hand to Tirion for a fix, then re-check SonarQube gate",
+      "confidence": 0.8,
+      "decision": false,
+      "tirionHandoff": true
+    }
+  ],
+  "patches": [],
+  "sonarGate": "OK",
+  "sonarSource": "sonarcloud.io project R453L_night-shift-crew",
+  "provenance": "live-cycle",
+  "handoffs": [
+    {
+      "findingId": "sonar-reader:sonar-issue:aakim-o3hogpda6gbi58",
+      "summary": "SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "patch": null,
+      "file": "runs/tirion/handoff-sonar-reader-sonar-issue-aakim-o3hogpda6gbi58.json",
+      "command": "tirion -C <isolated-worktree-of:/home/hatch/workspace/bounty/night-shift> --build-provider-profile openrouter --build-base-model nvidia/nemotron-3.5-lightning:free --prompt \"Fix this Night Crew finding with the smallest safe change: SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.. Finding id sonar-reader:sonar-issue:aakim-o3hogpda6gbi58. Edit only src/docs-fixer.js. Never run git checkout, git reset, or revert any other change. If a test script exists in package.json, run it; if none exists, say so, that is not a failure. For a missing env var, add an empty NAME= line, never a placeholder value. Stop if SonarQube would fail. Then summarise the diff and stop.\"",
+      "cwd": "/home/hatch/workspace/bounty/night-shift",
+      "status": "tirion-no-diff-refused",
+      "createdAt": "2026-12-23T13:48:43.485Z",
+      "isolation": "git-worktree",
+      "errorTail": "spawnSync /home/hatch/.local/bin/tirion ETIMEDOUT",
+      "exitCode": 143,
+      "durationMs": 183473,
+      "outputTail": "\ntirion: session sess_9bcd6b1bd90a11a8\ntirion: provider retry 1, rate limited, retrying in 0s, Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\n",
+      "tirionSession": "sess_9bcd6b1bd90a11a8",
+      "refusal": "Tirion produced no diff in the isolated worktree. Refusing to claim a fix."
+    }
+  ],
+  "cycle": 1,
+  "at": "2026-12-23T13:51:47.048Z",
+  "target": "/home/hatch/workspace/bounty/night-shift"
+}

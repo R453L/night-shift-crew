@@ -29,7 +29,17 @@ function isGitRepo(dir) {
 // queued, never claimed as done.
 // TIRION_MAX_HANDOFFS caps live runs per step. TIRION_TIMEOUT_MS caps one run.
 // TIRION_PROVIDER_PROFILE and TIRION_MODEL select the Tirion provider/model.
-export function tirionHandoffs(runsDir, patches = [], findings = [], targetRepo = process.cwd()) {
+export function tirionHandoffs(runsDir, patches = [], findings = [], targetRepo = process.cwd(), opts = {}) {
+  // Omega governed commands do not inherit the parent environment, so the
+  // crew passes Tirion config explicitly. Env stays as a fallback for
+  // direct agent-step runs. No secret values travel in opts.
+  const cfg = {
+    run: opts.run ?? process.env.TIRION_RUN === "1",
+    max: opts.max ?? Number(process.env.TIRION_MAX_HANDOFFS || 0),
+    profile: opts.profile ?? process.env.TIRION_PROVIDER_PROFILE,
+    model: opts.model ?? process.env.TIRION_MODEL,
+    timeoutMs: opts.timeoutMs ?? Number(process.env.TIRION_TIMEOUT_MS || 10 * 60 * 1000),
+  };
   const dir = join(runsDir, "tirion");
   mkdirSync(dir, { recursive: true });
   const handoffs = [];
@@ -38,7 +48,7 @@ export function tirionHandoffs(runsDir, patches = [], findings = [], targetRepo 
     ...patches.map((p) => ({ id: p.findingId, summary: p.summary, patch: p.name, file: byId.get(p.findingId)?.evidence?.file || null })),
     ...findings.filter((f) => f.tirionHandoff).map((f) => ({ id: f.id, summary: f.title, patch: null, file: f.evidence?.file || null })),
   ];
-  const maxLive = Number(process.env.TIRION_MAX_HANDOFFS || items.length);
+  const maxLive = cfg.max > 0 ? cfg.max : items.length;
   let liveRun = 0;
   for (const item of items) {
     const prompt = [
@@ -51,14 +61,14 @@ export function tirionHandoffs(runsDir, patches = [], findings = [], targetRepo 
       "Stop if SonarQube would fail. Then summarise the diff and stop.",
     ].join(" ");
     const providerArgs = [];
-    if (process.env.TIRION_PROVIDER_PROFILE) providerArgs.push("--build-provider-profile", process.env.TIRION_PROVIDER_PROFILE);
-    if (process.env.TIRION_MODEL) providerArgs.push("--build-base-model", process.env.TIRION_MODEL);
+    if (cfg.profile) providerArgs.push("--build-provider-profile", cfg.profile);
+    if (cfg.model) providerArgs.push("--build-base-model", cfg.model);
     const manifest = {
       findingId: item.id, summary: item.summary, patch: item.patch, file: item.file,
       command: `tirion -C <isolated-worktree-of:${targetRepo}> ${providerArgs.join(" ")} --prompt ${JSON.stringify(prompt)}`,
       cwd: targetRepo, status: "queued-for-tirion", createdAt: new Date().toISOString(),
     };
-    if (process.env.TIRION_RUN === "1" && liveRun < maxLive) {
+    if (cfg.run && liveRun < maxLive) {
       liveRun += 1;
       const started = Date.now();
       let worktree = null;
@@ -75,7 +85,7 @@ export function tirionHandoffs(runsDir, patches = [], findings = [], targetRepo 
         }
         const res = spawnSync(tirionBinary(), ["-C", runDir, ...providerArgs, "--prompt", prompt], {
           cwd: runDir,
-          timeout: Number(process.env.TIRION_TIMEOUT_MS || 10 * 60 * 1000),
+          timeout: cfg.timeoutMs,
           encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
         });
         const out = `${res.stdout || ""}\n${res.stderr || ""}`;

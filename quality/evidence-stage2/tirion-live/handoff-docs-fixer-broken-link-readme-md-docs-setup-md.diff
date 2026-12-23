@@ -1,0 +1,11 @@
+diff --git a/README.md b/README.md
+index 29784df..d5160e7 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # Broken Repo Fixture
+ 
+-Setup guide: [setup](docs/setup.md)
++Setup guide: [setup](docs/getting-started/setup.md)
+ Guide: [guide](docs/guide.md#install-steps)
+ Run it with npm start. PORT is documented here.

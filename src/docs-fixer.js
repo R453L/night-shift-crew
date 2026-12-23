@@ -24,7 +24,13 @@ function anchorsOf(file) {
   const set = new Set();
   for (const line of readFileSync(file, "utf8").split("\n")) {
     const hashes = line.match(/^#{1,6} /);
-    if (hashes) set.add(slugify(line.slice(hashes[0].length).replace(/#+$/, "").trim()));
+    if (hashes) {
+      // Strip closing hashes with a linear scan, no backtracking regex
+      // (SonarQube javascript:S8786 flagged the regex form).
+      let heading = line.slice(hashes[0].length).trim();
+      while (heading.endsWith("#")) heading = heading.slice(0, -1).trimEnd();
+      set.add(slugify(heading));
+    }
   }
   return set;
 }

@@ -1,0 +1,39 @@
+{
+  "agent": "sonar-reader",
+  "findings": [
+    {
+      "id": "sonar-reader:sonar-issue:aakim-o3hogpda6gbi58",
+      "agent": "sonar-reader",
+      "kind": "sonar-issue",
+      "severity": "high",
+      "title": "SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "evidence": {
+        "file": "src/docs-fixer.js",
+        "line": 27,
+        "detail": "rule javascript:S8786, status OPEN"
+      },
+      "action": "Hand to Tirion for a fix, then re-check SonarQube gate",
+      "confidence": 0.8,
+      "decision": false,
+      "tirionHandoff": true
+    }
+  ],
+  "patches": [],
+  "sonarGate": "OK",
+  "sonarSource": "sonarcloud.io project R453L_night-shift-crew",
+  "handoffs": [
+    {
+      "findingId": "sonar-reader:sonar-issue:aakim-o3hogpda6gbi58",
+      "summary": "SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "patch": null,
+      "file": "runs/tirion/handoff-sonar-reader-sonar-issue-aakim-o3hogpda6gbi58.json",
+      "command": "tirion -C <isolated-worktree-of:/home/hatch/workspace/bounty/night-shift>  --prompt \"Fix this Night Crew finding with the smallest safe change: SonarQube MAJOR CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.. Finding id sonar-reader:sonar-issue:aakim-o3hogpda6gbi58. Edit only src/docs-fixer.js. Never run git checkout, git reset, or revert any other change. If a test script exists in package.json, run it; if none exists, say so, that is not a failure. For a missing env var, add an empty NAME= line, never a placeholder value. Stop if SonarQube would fail. Then summarise the diff and stop.\"",
+      "cwd": "/home/hatch/workspace/bounty/night-shift",
+      "status": "queued-for-tirion",
+      "createdAt": "2026-12-23T12:36:50.768Z"
+    }
+  ],
+  "cycle": 99,
+  "at": "2026-12-23T12:36:50.769Z",
+  "target": "/home/hatch/workspace/bounty/night-shift"
+}

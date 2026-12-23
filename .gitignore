@@ -1,0 +1,17 @@
+node_modules/
+.omega/
+*.zip
+runs/state.json
+runs/console.log
+runs/run.pid
+runs-upgraded/
+quality/evidence-v*/
+quality/evidence-fixture/
+demo/*.mp4
+demo/*.png
+demo/*.txt
+demo/__pycache__/
+quality/evidence-stage2/frames/
+demo/make_demo_v2.py
+demo/make_demo_v3.py
+demo/make_real_demo.py

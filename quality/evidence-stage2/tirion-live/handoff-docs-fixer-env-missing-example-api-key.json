@@ -1,0 +1,16 @@
+{
+  "findingId": "docs-fixer:env-missing-example:api-key",
+  "summary": "Add missing API_KEY to .env.example",
+  "patch": "docs-api-key.patch",
+  "file": "src/app.js",
+  "command": "tirion -C <isolated-worktree-of:/tmp/ns-live/target> --build-provider-profile openrouter --build-base-model nvidia/nemotron-3.5-lightning:free --prompt \"Fix this Night Crew finding with the smallest safe change: Add missing API_KEY to .env.example. Finding id docs-fixer:env-missing-example:api-key. Edit only src/app.js. Never run git checkout, git reset, or revert any other change. If a test script exists in package.json, run it; if none exists, say so, that is not a failure. For a missing env var, add an empty NAME= line, never a placeholder value. Stop if SonarQube would fail. Then summarise the diff and stop.\"",
+  "cwd": "/tmp/ns-live/target",
+  "status": "tirion-no-diff-refused",
+  "createdAt": "2026-12-23T10:38:38.404Z",
+  "isolation": "git-worktree",
+  "errorTail": "tirion: session sess_ffe4ce1bd085a4a9\ntirion: provider retry 1, rate limited, retrying in 0s, Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 4m 12s, no tool calls, nvidia/nemotron-3.5-lightning:free, session sess_ffe4ce1bd085a4a9\nerror: provider request failed: OpenRouter 429 Too Many Requests: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit (code=429); gave up after 12 reconnect attempts over 211s; try again\n  next: retry it in the session with `tirion --resume sess_ffe4ce1bd085a4a9`\n",
+  "exitCode": 1,
+  "durationMs": 256205,
+  "outputTail": "",
+  "refusal": "Tirion produced no diff in the isolated worktree. Refusing to claim a fix."
+}

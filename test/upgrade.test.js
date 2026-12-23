@@ -6,7 +6,9 @@ import { runDepRisk, scanDeps, proveDepPatch, classifyUpdate, inventory } from "
 import { runSonarReader, parseSonar } from "../src/sonar.js";
 import { mergeGate, quantifiedOutcome } from "../src/gate.js";
 import { buildMorningReport } from "../src/report.js";
-import { rankFindings } from "../src/findings.js";
+import { rankFindings, loadAllFindings } from "../src/findings.js";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 
 const fixture = join(new URL(".", import.meta.url).pathname, "fixtures", "broken-repo");
 
@@ -58,6 +60,9 @@ test("merge gate refuses until Sonar passes, tests pass, patches verified", () =
   assert.equal(mergeGate({ sonarGate: "OK", patches: [patch], testsPassed: true }).mergeReady.length, 1);
   assert.equal(mergeGate({ sonarGate: "OK", patches: [{ name: "y.patch", verified: false }], testsPassed: true }).mergeReady.length, 0);
   assert.equal(mergeGate({ sonarGate: "OK", patches: [patch], testsPassed: null }).mergeReady.length, 0);
+  assert.equal(mergeGate({ sonarGate: "OK", patches: [], testsPassed: true }).verdict, "HELD (no verified patch to merge)");
+  assert.equal(mergeGate({ sonarGate: "ERROR", patches: [], testsPassed: true }).verdict, "REFUSED");
+  assert.equal(mergeGate({ sonarGate: "OK", patches: [patch], testsPassed: true }).verdict, "MERGE-READY (human merges)");
 });
 
 test("morning report: top 3, patch command, decisions, refusals, quantified outcome", async () => {
@@ -84,4 +89,28 @@ test("morning report: top 3, patch command, decisions, refusals, quantified outc
 test("empty scan is stated plainly, not dressed as success", () => {
   const { markdown } = buildMorningReport({ findings: [], patches: [], state: { cycles: [], completedSteps: [] } });
   assert.ok(markdown.includes("Nothing found"));
+});
+
+test("latest artefact wins by numeric cycle, stale handoffs leave the report", () => {
+  const runs = mkdtempSync(join(tmpdir(), "nightcrew-artefacts-"));
+  mkdirSync(join(runs, "findings"), { recursive: true });
+  const write = (name, data) => writeFileSync(join(runs, "findings", name), JSON.stringify(data));
+  write("sonar-reader-cycle-9.json", { agent: "sonar-reader", cycle: 9, sonarGate: "UNKNOWN",
+    findings: [{ id: "old", agent: "sonar-reader", kind: "sonar-issue", severity: "high", title: "old" }],
+    handoffs: [{ file: "runs/tirion/handoff-old.json", status: "queued-for-tirion" }] });
+  write("sonar-reader-cycle-17.json", { agent: "sonar-reader", cycle: 17, sonarGate: "OK", findings: [], handoffs: [] });
+  const { findings, handoffs } = loadAllFindings(runs);
+  assert.equal(findings.length, 0, "cycle 17 must beat cycle 9");
+  assert.equal(handoffs.length, 0, "resolved handoff must not stay queued in the report");
+});
+
+test("manual artefact never outranks live cycle", () => {
+  const runs = mkdtempSync(join(tmpdir(), "nightcrew-manual-"));
+  mkdirSync(join(runs, "findings"), { recursive: true });
+  const write = (name, data) => writeFileSync(join(runs, "findings", name), JSON.stringify(data));
+  write("sonar-reader-cycle-20.json", { agent: "sonar-reader", cycle: 20, provenance: "live-cycle", sonarGate: "OK", findings: [], handoffs: [] });
+  write("sonar-reader-cycle-99.json", { agent: "sonar-reader", cycle: 99, provenance: "manual", sonarGate: "ERROR",
+    findings: [{ id: "stale", agent: "sonar-reader", kind: "sonar-issue", severity: "high", title: "stale" }], handoffs: [] });
+  const { findings } = loadAllFindings(runs);
+  assert.equal(findings.length, 0, "manual cycle 99 must be ignored");
 });

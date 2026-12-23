@@ -1,7 +1,11 @@
-# Submission pack (paste-ready, fill the bracketed links after 15:09 Dhaka)
+# Submission pack (paste-ready, updated 2026-12-23 evening Dhaka)
 
 Deadline: Dec 23 23:59 IST = Dec 24 00:29 Dhaka.
 Submit page: https://www.wemakedevs.org/hackathons/nightshift
+Protected owner windows: Twin Town 21:00 Dhaka, Krampus 23:00 Dhaka.
+Do not submit before the fresh run finishes at 22:54 Dhaka and the
+final checker passes. Upload demo and submit in the 22:54 to 00:29
+window, around Krampus.
 
 ## Project title
 
@@ -9,66 +13,62 @@ Night Shift: Docs Drift + Dependency Crew
 
 ## Tagline
 
-Two Omega agents keep your docs and dependencies honest overnight, and
-survive a crash without repeating work.
+Outcome first: 14 findings, 3 verified patches, 8 human decisions,
+1 merge refused on the fixture gate. Three Omega agents, Tirion fixes,
+SonarQube decides, a human merges.
 
 ## Description
 
-Night Shift is a two-agent crew for a boring developer chore. docs-drift
-checks README local links, undocumented npm scripts and undocumented env
-vars. dependency-watch compares pinned dependencies in package.json with
-the npm registry latest version. Each step runs on Omega (Future AGI) as
-a governed command and leaves a receipt. Progress checkpoints atomically
-after every step, so the pull-the-plug test passes: kill the process
-mid-job, restart it, and finished steps are skipped, never repeated.
-Every step is timestamped in the run log, and a morning report is the
-handover. The crew ran on Dec 23, 2026 (09:09 Dhaka start, shift-finished logged after
-resume), 33 cycles, 66 agent steps, every receipt passed. Honest note:
-the host restarted during the span, the crew resumed from checkpoint
-without repeating steps, downtime is visible in the log timestamps.
+14 findings (2 critical, 2 high, 4 medium, 6 low), 3 verified patches
+ready, 8 human decisions, merge refused because the SonarQube gate
+failed on the seeded broken-repo fixture. On this repo's own main
+branch the SonarQube Cloud quality gate is Passed, verified live
+2026-12-23 from the public API, project R453L_night-shift-crew, every
+condition OK.
 
-## Links to fill in
+Point Night Crew at a Node repo before sleep. docs-fixer scans Markdown
+links, anchors and env drift. dependency-risk inventories the lockfile
+and ranks advisories and semver risk. sonar-reader reads SonarQube
+results and refuses blocker issues to a human. Every code change is
+handed to Tirion in an isolated git worktree, the diff is captured and
+verified, and an empty diff is refused, never claimed. Nothing is
+marked merge-ready until SonarQube passes, tests pass and every patch
+is verified. Each agent step is an Omega governed command with a
+receipt, checkpointed after every step: kill it mid-job, restart, and
+finished work is skipped, never repeated.
+
+Runs, stated honestly: Dec 23 checker run, 33 cycles, 66 receipts
+passed, host restart gaps recovered from checkpoint. Fresh upgraded
+run started 2026-12-23 16:54 Dhaka, deadline 22:54 Dhaka, resumed
+from checkpoint after a host restart at 17:45 Dhaka with no step
+repeated. Tests 9 of 9 pass.
+
+## Links
 
 - Public GitHub repo: https://github.com/R453L/night-shift-docs-drift-crew
-- SonarQube Cloud project (quality gate passing on main): https://sonarcloud.io/summary/overall?id=R453L_night-shift-docs-drift-crew&branch=main
-- Run log: runs/run-2026-12-23.log in the repo
-- Demo video (3 minutes or less): [VIDEO URL]
-- X post: [X URL, optional]
-- LinkedIn post: [LINKEDIN URL, optional]
+  Parent must verify this is the repo carrying the current code and
+  the Passed gate before submitting. Sonar project verified live:
+  R453L_night-shift-crew.
+- SonarQube Cloud, gate Passed:
+  https://sonarcloud.io/summary/overall?id=R453L_night-shift-crew&branch=main
+- Run logs: runs/run-2026-12-23.log and runs-upgraded/console.log
+- Demo video: demo/demo-v4.mp4, upload URL to fill: [VIDEO URL]
+- Screenshots and architecture: docs/screenshots/ in the repo
 
 ## Feedback form draft (Tirion and Omega)
 
-What worked: Omega governed command receipts worked first try, and the
-checkpoint and resume pattern was easy to build on. Tirion installed
-smoothly as a single binary.
-
-What broke or was missing: defineHarness docs are thin outside the
-README examples, so wiring receipts took trial and error. Tirion
-provider setup is the wall on a fresh VM: no provider is configured by
-default, and every path needs an API key, a subscription sign-in, or a
-local Ollama model with enough RAM. A free trial provider or a guided
-first-run setup would help hackathon participants a lot.
+What worked: Omega governed command receipts, checkpoint and resume,
+Tirion isolated worktree diffs verified by capture, not by summary.
+What broke: Omega governed commands do not inherit the parent
+environment, so Tirion config had to be passed explicitly as arguments.
+A second crew beside a live shift needs its own harness root. Tirion
+provider setup on a fresh VM needs an API key, and the free model daily
+limit can refuse handoffs, which the crew records honestly.
 
 ## Social post draft (optional, for the social prize)
 
-Built for the WeMakeDevs Night Shift hackathon: two agents on Omega
-that check docs drift and dependency health overnight, checkpoint every
-step, and resume after a crash without repeating work. Checked by
-SonarQube Cloud. Repo: https://github.com/R453L/night-shift-docs-drift-crew
-Tagging Sonar, Future AGI and WeMakeDevs.
-
-## Order of operations after 15:09 Dhaka
-
-1. Confirm shift-finished in runs/run-2026-12-23.log and final
-   runs/morning-report.md. Commit the final log and report.
-2. Configure a real Tirion provider and make one real small edit with
-   Tirion, commit it. Without this, the built-with-Tirion requirement
-   is not honestly met.
-3. Create the public GitHub repo, push main, confirm README, MIT
-   license, no secrets.
-4. SonarQube Cloud: sign up with GitHub, import the repo, wait for the
-   quality gate to pass on main, copy the project link.
-5. Record the demo video from docs/demo-video-script.md, upload it.
-6. WeMakeDevs: register or sign in, submit repo, SonarQube link, run
-   log, video, and the feedback form above.
-7. Optional: star Omega, post on X and LinkedIn, add those links.
+14 findings, 3 verified patches, 8 decisions, 1 merge refused.
+Night Shift: three Omega agents patrol docs, dependencies and Sonar
+findings overnight, Tirion fixes in isolated worktrees, SonarQube
+gate Passed on main, a human merges. Built for WeMakeDevs Night
+Shift, tagging Sonar, Future AGI and WeMakeDevs.

@@ -21,7 +21,8 @@ export function buildMorningReport({ findings = [], patches = [], state = {}, so
   L.push("", "## Merge gate and refusals", "");
   L.push(`SonarQube quality gate: ${sonarGate} (source: ${sonarSource || "not read"}). Verdict: ${gate.verdict}. Nothing merges until SonarQube passes, and a human merges.`, "");
   if (gate.refusals.length) gate.refusals.forEach((r) => L.push(`- REFUSED: ${r}`));
-  else L.push("- No refusals. Verified patches are merge-ready for a human.");
+  else if (ready.length) L.push("- No refusals. Verified patches are merge-ready for a human.");
+  else L.push("- No refusals, and no verified patch exists to merge. Held, not merge-ready.");
   L.push("", "## Tirion handoffs", "");
   if (!handoffs.length) L.push("No code change was handed to Tirion this run.", "");
   for (const h of handoffs) L.push(`- ${h.file}: ${h.summary} Status: ${h.status}. Command: ${h.command}`);

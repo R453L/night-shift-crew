@@ -7,12 +7,12 @@
 // Each step is an Omega governed command with a receipt. Checkpoint after
 // every step: kill mid-job, restart, finished steps are skipped.
 import { defineHarness } from "@future-agi/omega-sdk";
-import { appendFileSync, mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadState, saveState } from "./state.js";
 import { loadConfig } from "./config.js";
-import { loadAllFindings } from "./findings.js";
+import { loadAllFindings, loadLatestArtefacts } from "./findings.js";
 import { buildMorningReport } from "./report.js";
 import { safeGate } from "./sonar.js";
 
@@ -42,29 +42,20 @@ log(resumed ? "resumed-from-checkpoint" : "shift-started", {
 saveState(statePath, state);
 
 function regenerateReport() {
-  const { findings, patches } = loadAllFindings(cfg.runsDir);
-  let sonarGate = "UNKNOWN", sonarSource = "not read yet", handoffs = [];
-  // Latest sonar artefact, any cycle.
-  try {
-    const files = readdirSync(join(cfg.runsDir, "findings")).filter((n) => n.startsWith("sonar-reader-")).sort();
-    if (files.length) {
-      const data = JSON.parse(readFileSync(join(cfg.runsDir, "findings", files[files.length - 1]), "utf8"));
-      sonarGate = safeGate(data.sonarGate); sonarSource = data.sonarSource || sonarSource;
-    }
-    const all = readdirSync(join(cfg.runsDir, "findings")).filter((n) => n.endsWith(".json"));
-    const seen = new Set();
-    for (const name of all) {
-      const data = JSON.parse(readFileSync(join(cfg.runsDir, "findings", name), "utf8"));
-      for (const h of data.handoffs || []) if (!seen.has(h.file)) { seen.add(h.file); handoffs.push(h); }
-    }
-  } catch { /* no findings yet */ }
+  const { findings, patches, handoffs } = loadAllFindings(cfg.runsDir);
+  let sonarGate = "UNKNOWN", sonarSource = "not read yet";
+  // Latest sonar artefact by numeric cycle; handoffs come from the
+  // latest artefact per agent only, so resolved items leave the report.
+  const sonar = loadLatestArtefacts(cfg.runsDir).get("sonar-reader");
+  if (sonar) { sonarGate = safeGate(sonar.sonarGate); sonarSource = sonar.sonarSource || sonarSource; }
   const testsPassed = process.env.TESTS_PASSED === undefined ? null : process.env.TESTS_PASSED === "1";
   const { markdown, outcome } = buildMorningReport({ findings, patches, state, sonarGate, sonarSource, handoffs, testsPassed });
   writeFileSync(join(cfg.runsDir, "morning-report.md"), markdown);
   return outcome;
 }
 
-const harness = await defineHarness({ name: "night-shift-crew", rootDir: join(root, ".omega", "crew"), sandbox: "local" }).start();
+const omegaRoot = process.env.OMEGA_ROOT ? resolve(process.env.OMEGA_ROOT) : join(root, ".omega", "crew");
+const harness = await defineHarness({ name: "night-shift-crew", rootDir: omegaRoot, sandbox: "local" }).start();
 try {
   while (Date.now() < deadline) {
     const cycle = state.cycles.length;
@@ -76,7 +67,12 @@ try {
       log("agent-step-started", { stepId, agent, phase });
       const result = await harness.runGovernedCommand({
         command: process.execPath,
-        args: [join(root, "src", "agent-step.js"), agent, cfg.targetRepo, cfg.runsDir, String(cycle)],
+        args: [join(root, "src", "agent-step.js"), agent, cfg.targetRepo, cfg.runsDir, String(cycle),
+          JSON.stringify({ run: process.env.TIRION_RUN === "1", max: Number(process.env.TIRION_MAX_HANDOFFS || 0),
+            profile: process.env.TIRION_PROVIDER_PROFILE || null, model: process.env.TIRION_MODEL || null,
+            timeoutMs: Number(process.env.TIRION_TIMEOUT_MS || 600000) }),
+          JSON.stringify({ projectKey: process.env.SONAR_PROJECT_KEY || null,
+            reportPath: process.env.SONAR_REPORT_PATH || null })],
         label: stepId,
       });
       const receipt = result.receipt?.status ?? "unknown";

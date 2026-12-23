@@ -1,0 +1,13 @@
+{
+  "findingId": "docs-fixer:broken-link:readme-md-docs-setup-md",
+  "summary": "Fix broken link docs/setup.md to docs/getting-started/setup.md",
+  "patch": "docs-readme-md-docs-setup-md.patch",
+  "command": "tirion -C /tmp/ns-live/target --prompt \"Fix this Night Crew finding with the smallest safe change, run the tests if a test command exists, and stop if SonarQube would fail: Fix broken link docs/setup.md to docs/getting-started/setup.md. Finding id docs-fixer:broken-link:readme-md-docs-setup-md. A verified candidate patch was produced by the crew; the finding is real, fix the target repo directly. Edit only files in this repo. Then stop and summarise the diff.\"",
+  "cwd": "/tmp/ns-live/target",
+  "status": "tirion-failed",
+  "createdAt": "2026-12-23T10:32:59.079Z",
+  "exitCode": 1,
+  "durationMs": 392,
+  "outputTail": "",
+  "errorTail": "error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there\n  next: run `chmod go-w /home/hatch`\n"
+}

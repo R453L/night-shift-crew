@@ -1,0 +1,20 @@
+{
+  "findingId": "docs-fixer:broken-link:readme-md-docs-setup-md",
+  "summary": "Fix broken link docs/setup.md to docs/getting-started/setup.md",
+  "patch": "docs-readme-md-docs-setup-md.patch",
+  "file": "README.md",
+  "command": "tirion -C <isolated-worktree-of:/tmp/ns-live/target> --build-provider-profile openrouter --build-base-model nvidia/nemotron-3.5-lightning:free --prompt \"Fix this Night Crew finding with the smallest safe change: Fix broken link docs/setup.md to docs/getting-started/setup.md. Finding id docs-fixer:broken-link:readme-md-docs-setup-md. Edit only README.md. Never run git checkout, git reset, or revert any other change. If a test script exists in package.json, run it; if none exists, say so, that is not a failure. For a missing env var, add an empty NAME= line, never a placeholder value. Stop if SonarQube would fail. Then summarise the diff and stop.\"",
+  "cwd": "/tmp/ns-live/target",
+  "status": "tirion-fix-verified-diff",
+  "createdAt": "2026-12-23T10:37:11.091Z",
+  "isolation": "git-worktree",
+  "exitCode": 0,
+  "durationMs": 87231,
+  "outputTail": "The SonarQube report shows pre-existing issues in `src/app.js` (duplicate imports and hard-coded credential) unrelated to my README.md change. My link fix doesn't affect those.\n\n---\n\n**Summary of changes:**\n\n- **README.md** line 2: `[setup](docs/setup.md)` \u2192 `[setup](docs/getting-started/setup.md)`\n\nNo test script exists in `package.json` (only `deploy` and `start`). No SonarQube failure was introduced by this change.\n\n**Diff:**\n```diff\n--- a/README.md\n+++ b/README.md\n@@ -1,4 +1,4 @@\n # Broken Repo Fixture\n \n-Setup guide: [setup](docs/setup.md)\n+Setup guide: [setup](docs/getting-started/setup.md)\n Guide: [guide](docs/guide.md#install-steps)\n Run it with npm start. PORT is documented here.\n```\n",
+  "diffFile": "runs/tirion/handoff-docs-fixer-broken-link-readme-md-docs-setup-md.diff",
+  "changedFiles": [
+    "README.md"
+  ],
+  "tirionSession": "sess_0f2d5c9e52ff8be6",
+  "sessionSource": "tirion stderr log of the live run, captured in stage2 evidence"
+}

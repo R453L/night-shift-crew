@@ -30,18 +30,39 @@ export function saveFindings(runsDir, agent, cycle, payload) {
   writeFileSync(path, JSON.stringify(payload, null, 2) + "\n");
   return path;
 }
-export function loadAllFindings(runsDir) {
+// Latest artefact per agent, ordered by numeric cycle. Lexical filename
+// sort would rank cycle-9 above cycle-17 and resurrect stale findings,
+// patches and Tirion handoffs in the morning report.
+export function loadLatestArtefacts(runsDir) {
   const dir = join(runsDir, "findings");
-  if (!existsSync(dir)) return { findings: [], patches: [] };
   const latest = new Map();
-  for (const name of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+  if (!existsSync(dir)) return latest;
+  const cycleOf = (name, data) => {
+    if (typeof data?.cycle === "number") return data.cycle;
+    const m = name.match(/-cycle-(\d+)\.json$/);
+    return m ? Number(m[1]) : -1;
+  };
+  for (const name of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
     try {
       const data = JSON.parse(readFileSync(join(dir, name), "utf8"));
-      latest.set(data.agent, data);
+      // Manual/out-of-band artefacts never outrank live cycles. A manual
+      // cycle-99 probe once froze stale findings into every report.
+      if (data.provenance === "manual" || data.manual === true) continue;
+      const cycle = cycleOf(name, data);
+      if (!latest.has(data.agent) || cycle >= latest.get(data.agent).cycle)
+        latest.set(data.agent, { ...data, cycle });
     } catch { /* ignore partial artefact, honesty section covers receipts */ }
   }
-  const findings = [], patches = [];
-  for (const data of latest.values()) { findings.push(...(data.findings || [])); patches.push(...(data.patches || [])); }
+  return latest;
+}
+export function loadAllFindings(runsDir) {
+  const findings = [], patches = [], handoffs = [];
+  for (const data of loadLatestArtefacts(runsDir).values()) {
+    findings.push(...(data.findings || []));
+    patches.push(...(data.patches || []));
+    handoffs.push(...(data.handoffs || []));
+  }
   const patchByName = new Map(patches.map((p) => [p.name, p]));
-  return { findings: dedupeFindings(findings), patches: [...patchByName.values()] };
+  const handoffByFile = new Map(handoffs.map((h) => [h.file, h]));
+  return { findings: dedupeFindings(findings), patches: [...patchByName.values()], handoffs: [...handoffByFile.values()] };
 }

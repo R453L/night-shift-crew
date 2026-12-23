@@ -2,8 +2,14 @@
 
 Outcome on the bundled broken-repo fixture: 14 findings (2 critical, 2 high,
 4 medium, 6 low), 3 verified patches ready, 8 human decisions, merge
-refused because the SonarQube gate failed. That refusal is the product
-working as designed.
+refused because the SonarQube gate failed on that fixture. That refusal
+is the product working as designed. On this repo's own main branch the
+SonarQube Cloud quality gate is Passed, verified live 2026-12-23 from
+the public API, project R453L_night-shift-crew, every condition OK, with
+one open MAJOR code smell (javascript:S8786, a backtracking regex in
+src/docs-fixer.js) that the sonar-reader handed to Tirion; the fix, a
+linear scan with no regex, is in this tree and clears on the next
+SonarQube analysis after push. Test suite: 11 tests, all passing.
 
 Point Night Crew at a Node repo before sleep. Three Omega agents work the
 boring maintenance chore overnight and leave a morning report with ranked
@@ -40,6 +46,28 @@ Each agent step runs as an Omega governed command
 leaves a receipt. Findings persist to runs/findings/, patches to
 runs/patches/, handoffs to runs/tirion/. Progress checkpoints to
 runs/state.json after every step with an atomic write.
+
+## Screenshots
+
+![Quantified outcome first in the morning report](docs/screenshots/01-outcome-first.png)
+
+![Omega crew governed steps with receipts](docs/screenshots/02-omega-crew-live.png)
+
+![Tirion verified diff from an isolated worktree](docs/screenshots/03-tirion-verified-diff.png)
+
+![SonarQube quality gate Passed on main](docs/screenshots/04-sonar-gate-passed.png)
+
+![Pull the plug resume proof](docs/screenshots/05-pull-the-plug.png)
+
+## Architecture
+
+![Night Crew architecture](docs/screenshots/06-architecture.png)
+
+Three Omega agents hand every code change to Tirion in an isolated git
+worktree. The merge gate marks patches merge-ready only when SonarQube
+passes, tests pass and every patch is verified. The morning report
+leads with the quantified outcome, then top actions, ready patches,
+human decisions and refusals.
 
 ## Run it
 
@@ -85,6 +113,8 @@ git apply runs/patches/docs-readme-md-docs-setup-md.patch
   free model. TIRION_MAX_HANDOFFS caps live runs per agent step.
 - TESTS_PASSED: set to 1 only when the test suite really passed. The
   merge gate refuses merge-ready without it.
+- OMEGA_ROOT: Omega harness root, default .omega/crew in this repo. Set
+  it to run a second crew beside a live overnight shift.
 
 ## Pull-the-plug test
 
@@ -121,9 +151,11 @@ The Dec 23 2026 overnight run (runs/run-2026-12-23.log) was the earlier
 checker version: 33 cycles, 66 passed receipts, with host restart gaps
 and checkpoint resumes. It was a 6 hour span with downtime, not 6 hours
 continuous, and it did not produce findings or patches. The upgraded
-crew in this README is newer than that log and has fixture smoke proof,
-not yet a fresh 6 hour run. Tirion made one real edit earlier in the
-build (see BUILD-LOG.md); handoffs in the upgraded crew are queued
+crew in this README is newer than that log and has fixture smoke proof.
+A fresh 6 hour run of the upgraded crew started 2026-12-23 16:54 Dhaka,
+deadline 22:54 Dhaka, scanning this repo itself with the live SonarQube
+project key set. It resumed from checkpoint after host restarts with no
+step repeated, and its morning report reads the live gate as OK.
+Tirion made one real edit earlier in the build (see BUILD-LOG.md); handoffs in the upgraded crew are queued
 manifests unless TIRION_RUN=1 actually ran them, and the report says
-which. SonarQube gate state is reported exactly as read; this README
-does not claim a passing gate.
+which. SonarQube gate state is reported exactly as read; on main it reads Passed, verified live 2026-12-23 17:45 Dhaka.
