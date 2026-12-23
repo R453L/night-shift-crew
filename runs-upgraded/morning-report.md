@@ -1,19 +1,18 @@
 # Morning report: Night Crew
 
-Outcome: 4 findings (4 medium), 4 verified patches ready, 0 human decisions, 1 cycles, 3/3 Omega receipts passed.
+Outcome: 0 findings (none), 0 verified patches ready, 0 human decisions, 4 cycles, 12/12 Omega receipts passed.
+
+Nothing found. The crew scanned and found no findings this run. That is the whole result, stated plainly.
 
 ## Top 3 actions for today
 
-1. [medium] Add TIRION_MAX_HANDOFFS= to .env.example and document it Evidence: src/tirion.js:41
-2. [medium] Add TIRION_MODEL= to .env.example and document it Evidence: src/tirion.js:55
-3. [medium] Add TIRION_PROVIDER_PROFILE= to .env.example and document it Evidence: src/tirion.js:54
+1. No action. Nothing was found.
+
 
 ## Safe patches ready
 
-- runs/patches/docs-tirion-max-handoffs.patch: Add missing TIRION_MAX_HANDOFFS to .env.example. Confidence 0.95. Proof: git apply --check passed on a temp copy; re-scan findings 4 before, 3 after; this finding gone. Apply with: git apply runs/patches/docs-tirion-max-handoffs.patch
-- runs/patches/docs-tirion-model.patch: Add missing TIRION_MODEL to .env.example. Confidence 0.95. Proof: git apply --check passed on a temp copy; re-scan findings 4 before, 3 after; this finding gone. Apply with: git apply runs/patches/docs-tirion-model.patch
-- runs/patches/docs-tirion-provider-profile.patch: Add missing TIRION_PROVIDER_PROFILE to .env.example. Confidence 0.95. Proof: git apply --check passed on a temp copy; re-scan findings 4 before, 3 after; this finding gone. Apply with: git apply runs/patches/docs-tirion-provider-profile.patch
-- runs/patches/docs-tirion-timeout-ms.patch: Add missing TIRION_TIMEOUT_MS to .env.example. Confidence 0.95. Proof: git apply --check passed on a temp copy; re-scan findings 4 before, 4 after; this finding gone. Apply with: git apply runs/patches/docs-tirion-timeout-ms.patch
+No verified patch is ready.
+
 
 ## Merge gate and refusals
 
@@ -37,14 +36,11 @@ None.
 
 | Severity | Finding | Where | Source |
 | --- | --- | --- | --- |
-| medium | TIRION_MAX_HANDOFFS is read in code but missing from .env.example | src/tirion.js:41 | process.env.TIRION_MAX_HANDOFFS used here; .env.example has no TIRION_MAX_HANDOFFS; docs mention it |
-| medium | TIRION_MODEL is read in code but missing from .env.example | src/tirion.js:55 | process.env.TIRION_MODEL used here; .env.example has no TIRION_MODEL; docs mention it |
-| medium | TIRION_PROVIDER_PROFILE is read in code but missing from .env.example | src/tirion.js:54 | process.env.TIRION_PROVIDER_PROFILE used here; .env.example has no TIRION_PROVIDER_PROFILE; docs mention it |
-| medium | TIRION_TIMEOUT_MS is read in code but missing from .env.example | src/tirion.js:78 | process.env.TIRION_TIMEOUT_MS used here; .env.example has no TIRION_TIMEOUT_MS; docs do not mention it |
+| - | nothing found | - | - |
 
 ## Run honesty
 
-- Shift started: 2026-12-23T10:54:21.415Z. Cycles completed: 1. Agent steps: 3, none repeated after restart.
-- Omega receipts passed: 3/3.
+- Shift started: 2026-12-23T10:54:21.415Z. Cycles completed: 4. Agent steps: 12, none repeated after restart.
+- Omega receipts passed: 12/12.
 - Findings are persisted in runs/findings/, patches in runs/patches/, Tirion handoffs in runs/tirion/.
 - The crew never merges and never applies patches to your repo by itself.

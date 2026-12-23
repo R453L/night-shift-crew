@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { runDocsFixer } from "./docs-fixer.js";
 import { runDepRisk } from "./dep-risk.js";
-import { runSonarReader } from "./sonar.js";
+import { runSonarReader, safeGate } from "./sonar.js";
 import { saveFindings } from "./findings.js";
 import { tirionHandoffs } from "./tirion.js";
 
@@ -30,6 +30,6 @@ console.log(JSON.stringify({
   agent, cycle, findings: result.findings.length,
   bySeverity: result.findings.reduce((a, f) => ((a[f.severity] = (a[f.severity] || 0) + 1), a), {}),
   patches: (result.patches || []).map((p) => ({ name: p.name, verified: p.verified })),
-  sonarGate: result.sonarGate || undefined,
+  sonarGate: result.sonarGate ? safeGate(result.sonarGate) : undefined,
   findingsPath, handoffs: handoffs.map((h) => h.file),
 }));

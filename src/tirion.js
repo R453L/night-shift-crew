@@ -6,11 +6,11 @@ import { join } from "node:path";
 export function tirionBinary() {
   if (process.env.TIRION_BIN) return process.env.TIRION_BIN;
   const local = join(homedir(), ".local", "bin", "tirion");
-  return existsSync(local) ? local : "tirion";
+  return existsSync(local) ? local : "/usr/local/bin/tirion";
 }
 
 function git(cwd, args) {
-  return execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  return execFileSync("/usr/bin/git", args, { cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 }
 function isGitRepo(dir) {
   try { return git(dir, ["rev-parse", "--is-inside-work-tree"]).trim() === "true"; }

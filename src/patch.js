@@ -52,8 +52,8 @@ export function verifyPatch(targetRoot, patchContent, rescan) {
     });
     const patchPath = join(tmp, ".nightcrew.patch");
     writeFileSync(patchPath, patchContent);
-    execFileSync("git", ["apply", "--check", patchPath], { cwd: tmp, stdio: "pipe" });
-    execFileSync("git", ["apply", patchPath], { cwd: tmp, stdio: "pipe" });
+    execFileSync("/usr/bin/git", ["apply", "--check", patchPath], { cwd: tmp, stdio: "pipe" });
+    execFileSync("/usr/bin/git", ["apply", patchPath], { cwd: tmp, stdio: "pipe" });
     rmSync(patchPath, { force: true });
     const after = rescan ? rescan(tmp) : [];
     return { applies: true, afterFindings: after };

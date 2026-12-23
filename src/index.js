@@ -14,6 +14,7 @@ import { loadState, saveState } from "./state.js";
 import { loadConfig } from "./config.js";
 import { loadAllFindings } from "./findings.js";
 import { buildMorningReport } from "./report.js";
+import { safeGate } from "./sonar.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = loadConfig(process.env, root);
@@ -48,7 +49,7 @@ function regenerateReport() {
     const files = readdirSync(join(cfg.runsDir, "findings")).filter((n) => n.startsWith("sonar-reader-")).sort();
     if (files.length) {
       const data = JSON.parse(readFileSync(join(cfg.runsDir, "findings", files[files.length - 1]), "utf8"));
-      sonarGate = data.sonarGate || sonarGate; sonarSource = data.sonarSource || sonarSource;
+      sonarGate = safeGate(data.sonarGate); sonarSource = data.sonarSource || sonarSource;
     }
     const all = readdirSync(join(cfg.runsDir, "findings")).filter((n) => n.endsWith(".json"));
     const seen = new Set();

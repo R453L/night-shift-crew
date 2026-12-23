@@ -6,3 +6,24 @@
 {"at":"2026-12-23T10:54:23.038Z","event":"agent-step-started","stepId":"cycle-0:sonar-reader","agent":"sonar-reader","phase":"scan"}
 {"at":"2026-12-23T10:54:23.137Z","event":"agent-step-finished","stepId":"cycle-0:sonar-reader","agent":"sonar-reader","receipt":"passed","artefacts":["findings/sonar-reader-cycle-0.json"]}
 {"at":"2026-12-23T10:54:23.141Z","event":"cycle-finished","cycle":0,"phase":"scan","totalCycles":1,"outcome":"4 findings (4 medium), 4 verified patches ready, 0 human decisions, 1 cycles, 3/3 Omega receipts passed"}
+{"at":"2026-12-23T10:59:23.235Z","event":"agent-step-started","stepId":"cycle-1:docs-fixer","agent":"docs-fixer","phase":"diagnose"}
+{"at":"2026-12-23T10:59:23.601Z","event":"agent-step-finished","stepId":"cycle-1:docs-fixer","agent":"docs-fixer","receipt":"passed","artefacts":["findings/docs-fixer-cycle-1.json"]}
+{"at":"2026-12-23T10:59:23.601Z","event":"agent-step-started","stepId":"cycle-1:dependency-risk","agent":"dependency-risk","phase":"diagnose"}
+{"at":"2026-12-23T10:59:24.606Z","event":"agent-step-finished","stepId":"cycle-1:dependency-risk","agent":"dependency-risk","receipt":"passed","artefacts":["findings/dependency-risk-cycle-1.json"]}
+{"at":"2026-12-23T10:59:24.607Z","event":"agent-step-started","stepId":"cycle-1:sonar-reader","agent":"sonar-reader","phase":"diagnose"}
+{"at":"2026-12-23T10:59:24.715Z","event":"agent-step-finished","stepId":"cycle-1:sonar-reader","agent":"sonar-reader","receipt":"passed","artefacts":["findings/sonar-reader-cycle-1.json"]}
+{"at":"2026-12-23T10:59:24.718Z","event":"cycle-finished","cycle":1,"phase":"diagnose","totalCycles":2,"outcome":"0 findings (none), 0 verified patches ready, 0 human decisions, 2 cycles, 6/6 Omega receipts passed"}
+{"at":"2026-12-23T11:04:24.819Z","event":"agent-step-started","stepId":"cycle-2:docs-fixer","agent":"docs-fixer","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:04:25.168Z","event":"agent-step-finished","stepId":"cycle-2:docs-fixer","agent":"docs-fixer","receipt":"passed","artefacts":["findings/docs-fixer-cycle-2.json"]}
+{"at":"2026-12-23T11:04:25.168Z","event":"agent-step-started","stepId":"cycle-2:dependency-risk","agent":"dependency-risk","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:04:26.155Z","event":"agent-step-finished","stepId":"cycle-2:dependency-risk","agent":"dependency-risk","receipt":"passed","artefacts":["findings/dependency-risk-cycle-2.json"]}
+{"at":"2026-12-23T11:04:26.156Z","event":"agent-step-started","stepId":"cycle-2:sonar-reader","agent":"sonar-reader","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:04:26.303Z","event":"agent-step-finished","stepId":"cycle-2:sonar-reader","agent":"sonar-reader","receipt":"passed","artefacts":["findings/sonar-reader-cycle-2.json"]}
+{"at":"2026-12-23T11:04:26.306Z","event":"cycle-finished","cycle":2,"phase":"patch-and-verify","totalCycles":3,"outcome":"0 findings (none), 0 verified patches ready, 0 human decisions, 3 cycles, 9/9 Omega receipts passed"}
+{"at":"2026-12-23T11:09:26.394Z","event":"agent-step-started","stepId":"cycle-3:docs-fixer","agent":"docs-fixer","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:09:26.624Z","event":"agent-step-finished","stepId":"cycle-3:docs-fixer","agent":"docs-fixer","receipt":"passed","artefacts":["findings/docs-fixer-cycle-3.json"]}
+{"at":"2026-12-23T11:09:26.625Z","event":"agent-step-started","stepId":"cycle-3:dependency-risk","agent":"dependency-risk","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:09:27.746Z","event":"agent-step-finished","stepId":"cycle-3:dependency-risk","agent":"dependency-risk","receipt":"passed","artefacts":["findings/dependency-risk-cycle-3.json"]}
+{"at":"2026-12-23T11:09:27.746Z","event":"agent-step-started","stepId":"cycle-3:sonar-reader","agent":"sonar-reader","phase":"patch-and-verify"}
+{"at":"2026-12-23T11:09:27.873Z","event":"agent-step-finished","stepId":"cycle-3:sonar-reader","agent":"sonar-reader","receipt":"passed","artefacts":["findings/sonar-reader-cycle-3.json"]}
+{"at":"2026-12-23T11:09:27.886Z","event":"cycle-finished","cycle":3,"phase":"patch-and-verify","totalCycles":4,"outcome":"0 findings (none), 0 verified patches ready, 0 human decisions, 4 cycles, 12/12 Omega receipts passed"}

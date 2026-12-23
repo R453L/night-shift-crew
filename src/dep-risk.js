@@ -135,7 +135,7 @@ export async function proveDepPatch(root, patch, options = {}) {
   try {
     cpSync(root, tmp, { recursive: true, filter: (s) => !/(^|\/)(node_modules|\.git|runs)(\/|$)/.test(s.slice(root.length)) });
     writeFileSync(join(tmp, ".p.patch"), patch.content);
-    execFileSync("git", ["apply", join(tmp, ".p.patch")], { cwd: tmp, stdio: "pipe" });
+    execFileSync("/usr/bin/git", ["apply", join(tmp, ".p.patch")], { cwd: tmp, stdio: "pipe" });
     const afterScan = await scanDeps(tmp, options);
     const gone = !afterScan.findings.some((x) => x.id === patch.findingId);
     return { verified: gone, beforeCount: before.findings.length, afterCount: afterScan.findings.length, proof: `re-scan after patch: ${before.findings.length} findings before, ${afterScan.findings.length} after; this finding ${gone ? "gone" : "still present"}` };

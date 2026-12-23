@@ -22,8 +22,8 @@ function anchorsOf(file) {
   if (!existsSync(file) || extname(file) !== ".md") return null;
   const set = new Set();
   for (const line of readFileSync(file, "utf8").split("\n")) {
-    const m = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
-    if (m) set.add(slugify(m[1]));
+    const hashes = line.match(/^#{1,6} /);
+    if (hashes) set.add(slugify(line.slice(hashes[0].length).replace(/#+$/, "").trim()));
   }
   return set;
 }
@@ -49,6 +49,22 @@ export function suggestTarget(root, allFiles, brokenRel) {
   return null;
 }
 const rel = (root, p) => relative(root, p).split(sep).join("/");
+// Linear scan for ](target) links, no backtracking regex.
+export function markdownLinks(line) {
+  const out = [];
+  let i = 0;
+  while (i < line.length) {
+    const open = line.indexOf("](", i);
+    if (open < 0) break;
+    const close = line.indexOf(")", open + 2);
+    if (close < 0) break;
+    const inside = line.slice(open + 2, close).trim();
+    const target = inside.split(/\s+/)[0];
+    if (target) out.push([line.slice(open, close + 1), target]);
+    i = close + 1;
+  }
+  return out;
+}
 
 export function scanDocs(root) {
   const findings = [];
@@ -62,7 +78,7 @@ export function scanDocs(root) {
     const text = readFileSync(md, "utf8");
     const lines = text.split("\n");
     lines.forEach((line, idx) => {
-      for (const m of line.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      for (const m of markdownLinks(line)) {
         const raw = decodeURIComponent(m[1].replace(/^<|>$/g, ""));
         if (/^(https?:|mailto:|tel:|data:)/.test(raw)) continue;
         const [pathPart, anchor] = raw.split("#");
