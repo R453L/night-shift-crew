@@ -1,0 +1,21 @@
+name: unzip
+on:
+  push:
+    paths: [night-crew-full.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o night-crew-full.zip
+          if [ -d night-crew-full ]; then cp -a night-crew-full/. .; rm -rf night-crew-full; fi
+          ls -la; ls -la src || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'Extract night-crew-full.zip'
+          git push
