@@ -10,8 +10,14 @@ import { findingId, rankFindings } from "./findings.js";
 const SEV = { BLOCKER: "critical", CRITICAL: "critical", MAJOR: "high", MINOR: "medium", INFO: "low" };
 const SAFE_TYPES = new Set(["CODE_SMELL"]);
 
-const GATE_VALUES = new Set(["OK", "ERROR", "NONE", "UNKNOWN"]);
-export function safeGate(value) { return GATE_VALUES.has(value) ? value : "UNKNOWN"; }
+export function safeGate(value) {
+  switch (value) {
+    case "OK": return "OK";
+    case "ERROR": return "ERROR";
+    case "NONE": return "NONE";
+    default: return "UNKNOWN";
+  }
+}
 export function parseSonar(data) {
   const issues = data.issues || [];
   const gate = safeGate(data.qualityGate?.projectStatus?.status || data.projectStatus?.status || data.gate);

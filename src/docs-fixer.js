@@ -16,7 +16,8 @@ export function walk(root, dir = root, out = []) {
   return out;
 }
 export function slugify(heading) {
-  return heading.toLowerCase().trim().replace(/[`*_~]/g, "").replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-");
+  const cleaned = heading.toLowerCase().trim().replace(/[`*_~]/g, "").replace(/[^a-z0-9\s-]/g, "");
+  return cleaned.split(" ").filter(Boolean).join("-").split("\t").filter(Boolean).join("-");
 }
 function anchorsOf(file) {
   if (!existsSync(file) || extname(file) !== ".md") return null;
