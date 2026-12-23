@@ -1,7 +1,7 @@
 name: unzip
 on:
   push:
-    paths: ['night-crew-full*.zip']
+    paths: ['night-crew-*.zip']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,11 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for z in night-crew-full.zip night-crew-full-v2.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
-          for d in night-crew-full night-crew-full-v2; do if [ -d "$d" ]; then cp -a "$d"/. .; rm -rf "$d"; fi; done
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o night-crew-clean-v4.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 2 | head -n 100
+          count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+          first=$(find /tmp/extract -mindepth 1 -maxdepth 1 | head -n 1)
+          if [ -d /tmp/extract/src ]; then cp -a /tmp/extract/. ./; elif [ "$count" -eq 1 ] && [ -d "$first" ]; then cp -a "$first"/. ./; else cp -a /tmp/extract/. ./; fi
+          rm -f night-crew-clean-v4.zip
           ls -la; ls -la src || true
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'Extract night-crew-full-v2.zip'
+          git diff --cached --quiet || git commit -m 'Extract night-crew-clean-v4.zip'
           git push
