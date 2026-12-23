@@ -1,4 +1,4 @@
-# Extract uploaded clean-v4 archive
+# Extract uploaded clean-v5 archive
 name: unzip
 on:
   push:
@@ -13,16 +13,18 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           rm -rf /tmp/extract && mkdir -p /tmp/extract
-          unzip -o night-crew-clean-v4.zip -d /tmp/extract
+          unzip -o night-crew-clean-v5.zip -d /tmp/extract
           find /tmp/extract -maxdepth 2 | head -n 100
           count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
           first=$(find /tmp/extract -mindepth 1 -maxdepth 1 | head -n 1)
           if [ -d /tmp/extract/src ]; then cp -a /tmp/extract/. ./; elif [ "$count" -eq 1 ] && [ -d "$first" ]; then cp -a "$first"/. ./; else cp -a /tmp/extract/. ./; fi
-          rm -f night-crew-clean-v4.zip
+          rm -f night-crew-clean-v5.zip
           ls -la; ls -la src || true
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A
-          git diff --cached --quiet || git commit -m 'Extract night-crew-clean-v4.zip'
+          git diff --cached --quiet || git commit -m 'Extract night-crew-clean-v5.zip'
           git push
+
+
 
