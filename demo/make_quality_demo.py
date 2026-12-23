@@ -8,12 +8,12 @@ import json, os, re, shutil, signal, subprocess, sys, textwrap, time
 from pathlib import Path
 
 ROOT = Path.home() / "workspace/bounty/night-shift"
-TARGET = Path("/tmp/ns-live/target")          # seeded broken repo, git baseline
-TIRION_RUNS = Path("/tmp/ns-live/runs")       # live Tirion handoff evidence
-DEMO_RUNS = Path("/tmp/ns-demo-runs")
-PLUG_RUNS = Path("/tmp/ns-plug-runs")
-VOICE_DIR = Path("/tmp/ns-voice/segments")
-MODEL = "/tmp/ns-voice/model/en_US-lessac-medium.onnx"
+TARGET = Path(".work/ns-live/target")          # seeded broken repo, git baseline
+TIRION_RUNS = Path(".work/ns-live/runs")       # live Tirion handoff evidence
+DEMO_RUNS = Path(".work/ns-demo-runs")
+PLUG_RUNS = Path(".work/ns-plug-runs")
+VOICE_DIR = Path(".work/ns-voice/segments")
+MODEL = ".work/ns-voice/model/en_US-lessac-medium.onnx"
 OUT = ROOT / "demo" / "demo-quality.mp4"
 
 def sh(cmd, cwd=ROOT, env=None, timeout=120):
@@ -113,7 +113,7 @@ VOICE_DIR.mkdir(parents=True, exist_ok=True)
 durations = []
 for i, (_, voice, _) in enumerate(SEGMENTS):
     wav = VOICE_DIR / f"seg{i}.wav"
-    env = {**os.environ, "PYTHONPATH": "/tmp/tts-libs"}
+    env = {**os.environ, "PYTHONPATH": ".work/tts-libs"}
     subprocess.run([sys.executable, "-m", "piper", "-m", MODEL, "--length-scale", "1.08",
                     "--sentence-silence", "0.25", "-f", str(wav)],
                    input=voice, text=True, env=env, check=True, capture_output=True)
@@ -156,7 +156,7 @@ def color(line):
     if line.startswith("#"): return CYAN
     return FG
 
-frames = Path("/tmp/ns-demo-frames")
+frames = Path(".work/ns-demo-frames")
 if frames.exists(): shutil.rmtree(frames)
 frames.mkdir()
 starts, t = [], 0.0

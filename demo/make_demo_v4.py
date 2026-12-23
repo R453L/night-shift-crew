@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path.home() / "workspace/bounty/night-shift"
 OUT = ROOT / "demo" / "demo-v4.mp4"
-WORK = Path("/tmp/ns-v4"); WORK.mkdir(parents=True, exist_ok=True)
+WORK = Path(".work/ns-v4"); WORK.mkdir(parents=True, exist_ok=True)
 MUSIC = str(Path.home() / "workspace/mood_page/music_pd/tracks/bach_goldberg_aria_ishizaka.ogg")
 W, H, FPS = 1920, 1080, 15
 
