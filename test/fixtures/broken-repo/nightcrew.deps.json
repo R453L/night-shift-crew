@@ -1,0 +1,6 @@
+{
+  "alpha": { "version": "1.2.4", "homepage": "https://www.npmjs.com/package/alpha" },
+  "beta": { "version": "2.0.0", "homepage": "https://www.npmjs.com/package/beta" },
+  "gamma": { "version": "3.0.1", "deprecated": "gamma is unmaintained, use gamma-next", "homepage": "https://www.npmjs.com/package/gamma" },
+  "epsilon": { "version": "0.9.1", "advisories": [{ "id": "GHSA-test-1", "title": "epsilon prototype pollution", "fixedIn": "0.9.1" }] }
+}

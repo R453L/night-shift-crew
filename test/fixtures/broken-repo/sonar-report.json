@@ -1,0 +1,7 @@
+{
+  "qualityGate": { "projectStatus": { "status": "ERROR" } },
+  "issues": [
+    { "key": "AY1", "rule": "javascript:S3863", "severity": "MINOR", "type": "CODE_SMELL", "component": "broken-repo:src/app.js", "line": 1, "message": "Merge duplicate imports", "status": "OPEN" },
+    { "key": "AY2", "rule": "javascript:S2068", "severity": "BLOCKER", "type": "VULNERABILITY", "component": "broken-repo:src/app.js", "line": 2, "message": "Hard-coded credential", "status": "OPEN" }
+  ]
+}

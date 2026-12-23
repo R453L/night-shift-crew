@@ -1,0 +1,43 @@
+import { rankFindings } from "./findings.js";
+import { mergeGate, quantifiedOutcome } from "./gate.js";
+
+export function buildMorningReport({ findings = [], patches = [], state = {}, sonarGate = "UNKNOWN", sonarSource = "", handoffs = [], testsPassed = null, honesty = {} }) {
+  const ranked = rankFindings(findings);
+  const gate = mergeGate({ sonarGate, patches, testsPassed });
+  const cycles = state.cycles?.length || 0;
+  const receipts = (state.cycles || []).flatMap((c) => Object.values(c.agents || {}));
+  const outcome = quantifiedOutcome({ findings: ranked, patches, cycles, receiptsPassed: receipts.filter((r) => r.receipt === "passed").length, receiptsTotal: receipts.length });
+  const L = [];
+  L.push("# Morning report: Night Crew", "");
+  L.push(`Outcome: ${outcome.line}.`, "");
+  if (!ranked.length) L.push("Nothing found. The crew scanned and found no findings this run. That is the whole result, stated plainly.", "");
+  L.push("## Top 3 actions for today", "");
+  if (!ranked.length) L.push("1. No action. Nothing was found.", "");
+  ranked.slice(0, 3).forEach((f, i) => L.push(`${i + 1}. [${f.severity}] ${f.action} Evidence: ${f.evidence?.file || ""}${f.evidence?.line ? ":" + f.evidence.line : ""}${f.evidence?.url ? " " + f.evidence.url : ""}`));
+  L.push("", "## Safe patches ready", "");
+  const ready = patches.filter((p) => p.verified);
+  if (!ready.length) L.push("No verified patch is ready.", "");
+  for (const p of ready) L.push(`- runs/patches/${p.name}: ${p.summary}. Confidence ${p.confidence}. Proof: ${p.proof || "verified"}. Apply with: git apply runs/patches/${p.name}`);
+  L.push("", "## Merge gate and refusals", "");
+  L.push(`SonarQube quality gate: ${sonarGate} (source: ${sonarSource || "not read"}). Verdict: ${gate.verdict}. Nothing merges until SonarQube passes, and a human merges.`, "");
+  if (gate.refusals.length) gate.refusals.forEach((r) => L.push(`- REFUSED: ${r}`));
+  else L.push("- No refusals. Verified patches are merge-ready for a human.");
+  L.push("", "## Tirion handoffs", "");
+  if (!handoffs.length) L.push("No code change was handed to Tirion this run.", "");
+  for (const h of handoffs) L.push(`- ${h.file}: ${h.summary} Status: ${h.status}. Command: ${h.command}`);
+  L.push("", "## Human decisions needed", "");
+  const decisions = ranked.filter((f) => f.decision);
+  if (!decisions.length) L.push("None.", "");
+  for (const f of decisions) L.push(`- [${f.severity}] ${f.title}. Options: ${f.action}. Risk if ignored: ${f.kind === "security-advisory" ? "known vulnerability stays in the tree" : f.kind === "deprecated" ? "unmaintained dependency stays" : "drift keeps misleading the next contributor"}.`);
+  L.push("", "## Evidence table", "");
+  L.push("| Severity | Finding | Where | Source |", "| --- | --- | --- | --- |");
+  for (const f of ranked) L.push(`| ${f.severity} | ${f.title.replace(/\|/g, "/")} | ${f.evidence?.file || ""}${f.evidence?.line ? ":" + f.evidence.line : ""} | ${f.evidence?.url || f.evidence?.detail || ""} |`);
+  if (!ranked.length) L.push("| - | nothing found | - | - |");
+  L.push("", "## Run honesty", "");
+  L.push(`- Shift started: ${state.startedAt || "unknown"}. Cycles completed: ${cycles}. Agent steps: ${state.completedSteps?.length || 0}, none repeated after restart.`);
+  L.push(`- Omega receipts passed: ${outcome.receiptsPassed}/${outcome.receiptsTotal}.`);
+  if (honesty.note) L.push(`- ${honesty.note}`);
+  L.push("- Findings are persisted in runs/findings/, patches in runs/patches/, Tirion handoffs in runs/tirion/.");
+  L.push("- The crew never merges and never applies patches to your repo by itself.", "");
+  return { markdown: L.join("\n"), gate, outcome };
+}

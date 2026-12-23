@@ -1,0 +1,8 @@
+{"at":"2026-12-23T10:54:21.415Z","event":"shift-started","startedAt":"2026-12-23T10:54:21.415Z","cyclesDone":0,"targetRepo":"/home/hatch/workspace/bounty/night-shift","intervalMs":300000,"durationMs":21600000,"deadline":"2026-12-23T16:54:21.415Z"}
+{"at":"2026-12-23T10:54:21.464Z","event":"agent-step-started","stepId":"cycle-0:docs-fixer","agent":"docs-fixer","phase":"scan"}
+{"at":"2026-12-23T10:54:22.087Z","event":"agent-step-finished","stepId":"cycle-0:docs-fixer","agent":"docs-fixer","receipt":"passed","artefacts":["findings/docs-fixer-cycle-0.json"]}
+{"at":"2026-12-23T10:54:22.087Z","event":"agent-step-started","stepId":"cycle-0:dependency-risk","agent":"dependency-risk","phase":"scan"}
+{"at":"2026-12-23T10:54:23.037Z","event":"agent-step-finished","stepId":"cycle-0:dependency-risk","agent":"dependency-risk","receipt":"passed","artefacts":["findings/dependency-risk-cycle-0.json"]}
+{"at":"2026-12-23T10:54:23.038Z","event":"agent-step-started","stepId":"cycle-0:sonar-reader","agent":"sonar-reader","phase":"scan"}
+{"at":"2026-12-23T10:54:23.137Z","event":"agent-step-finished","stepId":"cycle-0:sonar-reader","agent":"sonar-reader","receipt":"passed","artefacts":["findings/sonar-reader-cycle-0.json"]}
+{"at":"2026-12-23T10:54:23.141Z","event":"cycle-finished","cycle":0,"phase":"scan","totalCycles":1,"outcome":"4 findings (4 medium), 4 verified patches ready, 0 human decisions, 1 cycles, 3/3 Omega receipts passed"}

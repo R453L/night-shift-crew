@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Omega night crew that checks docs drift and dependency health overnight, crash-safe with morning report",
+  "description": "Omega night crew: docs-fixer, dependency-risk and sonar-reader agents produce verified patches, Tirion handoffs and a morning report; nothing merges until SonarQube passes",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test test/checks.test.js"
+    "test": "node --test test/checks.test.js test/upgrade.test.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",

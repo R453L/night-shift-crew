@@ -1,0 +1,10 @@
+{
+  "name": "broken-repo",
+  "version": "1.0.0",
+  "scripts": { "start": "node src/app.js", "deploy": "echo deploy" },
+  "dependencies": {
+    "alpha": "^1.2.3",
+    "beta": "^1.0.0",
+    "gamma": "^3.0.0"
+  }
+}
